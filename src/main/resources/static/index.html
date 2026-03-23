@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Articles</title>
+</head>
+<body>
+
+<h1>Liste des articles</h1>
+<ul id="articles"></ul>
+
+<script>
+fetch("http://localhost:8080/api/articles")
+    .then(response => response.json())
+    .then(data => {
+        const list = document.getElementById("articles");
+        data.forEach(article => {
+            const li = document.createElement("li");
+            li.textContent = article.titre + " - " + article.auteur;
+            list.appendChild(li);
+        });
+    });
+</script>
+
+</body>
+</html>
